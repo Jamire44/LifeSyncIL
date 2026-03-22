@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>LifeSync — Documentation</title>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+		rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+		rel="stylesheet" />
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					colors: {
+						forest: {50: '#f0faf4', 100: '#d6f0e0', 200: '#b1e4c5', 300: '#7dd3a8', 400: '#4aba85', 500: '#2d6a4f', 600: '#0f5238', 700: '#0a3d2a', 800: '#062a1d', 900: '#031a11'},
+						slate: {50: '#fafafa', 100: '#f4f4f5', 150: '#efefef', 200: '#e4e4e7', 300: '#d4d4d8', 400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46', 800: '#27272a', 900: '#18181b', 950: '#111113'}
+					},
+					fontFamily: {sans: ['DM Sans', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace']}
+				}
+			}
+		}
+	</script>
+	<style>
+		.material-symbols-outlined {
+			font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+			vertical-align: middle;
+		}
+
+		.filled {
+			font-variation-settings: 'FILL' 1;
+		}
+
+		body {
+			font-family: 'DM Sans', sans-serif;
+		}
+
+		.sidebar-link.active {
+			color: #0f5238;
+			background: #f0faf4;
+			font-weight: 600;
+		}
+	</style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 selection:bg-forest-200 selection:text-forest-800">
+
+	<!-- Nav -->
+	<nav class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl border-b border-slate-200/50">
+		<div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+			<div class="flex items-center gap-8">
+				<a href="index.html" class="text-lg font-bold tracking-tight text-slate-900">Life<span
+						class="text-forest-500">Sync</span></a>
+				<div class="hidden md:flex items-center gap-1">
+					<a href="index.html"
+						class="px-3 py-1.5 text-sm text-slate-500 hover:text-slate-900 rounded-md transition-colors">Home</a>
+					<a href="setup.html"
+						class="px-3 py-1.5 text-sm text-slate-500 hover:text-slate-900 rounded-md transition-colors">Setup</a>
+					<a href="docs.html"
+						class="px-3 py-1.5 text-sm font-medium text-slate-900 bg-slate-150 rounded-md">Docs</a>
+				</div>
+			</div>
+			<span class="text-xs font-mono text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">v1.0.0</span>
+		</div>
+	</nav>
+
+	<div class="max-w-6xl mx-auto px-6 pt-20 pb-16 flex gap-12">
+
+		<!-- Sidebar -->
+		<aside class="hidden lg:block w-52 shrink-0 sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto">
+			<nav class="space-y-0.5">
+				<p class="text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-3 px-3">
+					Documentation</p>
+				<a href="#overview"
+					class="sidebar-link active block px-3 py-2 text-sm rounded-md transition-colors">Overview</a>
+				<a href="#architecture"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">Architecture</a>
+				<a href="#configuration"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">Configuration</a>
+				<a href="#gui-mode"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">GUI
+					Mode</a>
+				<a href="#headless-mode"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">Headless
+					Mode</a>
+				<a href="#step-types"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">Step
+					Types</a>
+				<a href="#security"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">Security</a>
+				<a href="#troubleshooting"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">Troubleshooting</a>
+				<a href="#faq"
+					class="sidebar-link block px-3 py-2 text-sm text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors">FAQ</a>
+			</nav>
+		</aside>
+
+		<!-- Content -->
+		<main class="flex-1 min-w-0 max-w-3xl space-y-20">
+
+			<!-- Overview -->
+			<section id="overview" class="space-y-6">
+				<h1 class="text-4xl font-bold tracking-tight">Overview</h1>
+				<p class="text-slate-500 text-lg leading-relaxed">
+					LifeSync is a ReadyAPI plugin that synchronises test steps with TestRail. It
+					creates test cases from your ReadyAPI steps, pushes pass/fail results after each
+					run, and attaches request/response evidence as text files. It works in the
+					ReadyAPI GUI with screenshots, and headlessly in CI/CD pipelines with text-only
+					attachments.
+				</p>
+				<!-- Flow diagram -->
+				<div
+					class="bg-white rounded-xl p-8 border border-slate-200 flex flex-col items-center gap-6">
+					<p class="text-xs font-bold tracking-widest text-slate-400 uppercase">
+						Operational Flow</p>
+					<div class="flex flex-col md:flex-row items-center gap-4">
+						<div
+							class="bg-slate-50 border border-slate-200 px-6 py-4 rounded-lg text-center">
+							<span
+								class="material-symbols-outlined text-forest-600 block mb-1">api</span>
+							<p class="text-xs font-bold">ReadyAPI</p>
+							<p class="text-[10px] text-slate-400">Test Steps</p>
+						</div>
+						<span
+							class="material-symbols-outlined text-slate-300 rotate-90 md:rotate-0">arrow_forward</span>
+						<div
+							class="bg-forest-600 text-white px-6 py-4 rounded-lg text-center shadow-lg">
+							<span
+								class="material-symbols-outlined block mb-1">sync_alt</span>
+							<p class="text-xs font-bold">LifeSync</p>
+							<p class="text-[10px] text-forest-200">Plugin</p>
+						</div>
+						<span
+							class="material-symbols-outlined text-slate-300 rotate-90 md:rotate-0">arrow_forward</span>
+						<div
+							class="bg-slate-50 border border-slate-200 px-6 py-4 rounded-lg text-center">
+							<span
+								class="material-symbols-outlined text-forest-600 block mb-1">cloud_done</span>
+							<p class="text-xs font-bold">TestRail</p>
+							<p class="text-[10px] text-slate-400">Cases + Results</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Architecture -->
+			<section id="architecture" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">Architecture</h2>
+				<p class="text-slate-500 leading-relaxed">The plugin consists of several components that
+					work together across GUI and headless modes.</p>
+				<div class="grid md:grid-cols-2 gap-4">
+					<div
+						class="p-6 bg-white rounded-xl border border-slate-200 border-l-2 border-l-forest-400">
+						<h4 class="font-bold text-sm mb-2">UploadToTestRailAction</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Right-click action
+							that creates/syncs cases, stores CaseIDs, injects teardown
+							script and event handler, attaches the run listener for GUI
+							mode.</p>
+					</div>
+					<div
+						class="p-6 bg-white rounded-xl border border-slate-200 border-l-2 border-l-forest-400">
+						<h4 class="font-bold text-sm mb-2">LifeSyncRunListener</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">GUI-mode listener
+							attached after upload. Captures results via afterStep during the
+							run, takes screenshots, captures text, pushes to TestRail in
+							afterRun.</p>
+					</div>
+					<div
+						class="p-6 bg-white rounded-xl border border-slate-200 border-l-2 border-l-slate-400">
+						<h4 class="font-bold text-sm mb-2">Event Handler (afterStep)</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Project-level script
+							injected into the XML. Fires after each step in the testrunner.
+							Stores pass/fail status and captures text files as test case
+							properties.</p>
+					</div>
+					<div
+						class="p-6 bg-white rounded-xl border border-slate-200 border-l-2 border-l-slate-400">
+						<h4 class="font-bold text-sm mb-2">HeadlessPusher + Teardown Script</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Teardown script fires
+							after all steps. Calls HeadlessPusher which reads stored
+							statuses and CaseIDs, creates a TestRail run, and pushes results
+							with text attachments.</p>
+					</div>
+					<div
+						class="p-6 bg-white rounded-xl border border-slate-200 border-l-2 border-l-forest-400">
+						<h4 class="font-bold text-sm mb-2">PropertyResolver</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Resolves config from
+							ENV vars > system properties > project properties. Allows
+							pipelines to override any setting via environment variables.</p>
+					</div>
+					<div
+						class="p-6 bg-white rounded-xl border border-slate-200 border-l-2 border-l-forest-400">
+						<h4 class="font-bold text-sm mb-2">CaseIdStore</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Stores TestRail
+							CaseIDs as test case custom properties
+							(_lifesync_caseid_StepName). Bridges the GUI upload and headless
+							result push.</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Configuration -->
+			<section id="configuration" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">Configuration Reference</h2>
+				<p class="text-slate-500 leading-relaxed">Properties are resolved in priority order:
+					Environment Variable > System Property (-D flag) > Project Property. This allows
+					pipelines to override any config without modifying the project file.</p>
+				<div class="rounded-xl bg-white border border-slate-200 overflow-x-auto">
+					<table class="w-full text-left text-sm">
+						<thead
+							class="bg-slate-50 text-[10px] text-slate-400 uppercase tracking-wider">
+							<tr>
+								<th class="px-5 py-3">Project Property</th>
+								<th class="px-5 py-3">Environment Variable</th>
+								<th class="px-5 py-3">System Property</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-slate-100 text-xs">
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									testrail.url</td>
+								<td class="px-5 py-3 font-mono">LIFESYNC_TESTRAIL_URL
+								</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.testrail.url</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									testrail.user</td>
+								<td class="px-5 py-3 font-mono">LIFESYNC_TESTRAIL_USER
+								</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.testrail.user</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									testrail.apikey</td>
+								<td class="px-5 py-3 font-mono">LIFESYNC_TESTRAIL_APIKEY
+								</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.testrail.apikey</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									testrail.project_id</td>
+								<td class="px-5 py-3 font-mono">
+									LIFESYNC_TESTRAIL_PROJECT_ID</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.testrail.project_id</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									testrail.suite_id</td>
+								<td class="px-5 py-3 font-mono">
+									LIFESYNC_TESTRAIL_SUITE_ID</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.testrail.suite_id</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									lifesync.auto</td>
+								<td class="px-5 py-3 font-mono">LIFESYNC_AUTO</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.auto</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									lifesync.run_name</td>
+								<td class="px-5 py-3 font-mono">LIFESYNC_RUN_NAME</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.run_name</td>
+							</tr>
+							<tr>
+								<td class="px-5 py-3 font-mono text-forest-600">
+									testrail.milestone_id</td>
+								<td class="px-5 py-3 font-mono">
+									LIFESYNC_TESTRAIL_MILESTONE_ID</td>
+								<td class="px-5 py-3 font-mono text-slate-400">
+									lifesync.testrail.milestone_id</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- GUI Mode -->
+			<section id="gui-mode" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">GUI Mode</h2>
+				<p class="text-slate-500 leading-relaxed">In the GUI, the LifeSyncRunListener is
+					attached to the test case after upload. It captures results via afterStep as
+					each step completes, takes screenshots by focusing the correct ReadyAPI UI tab,
+					captures request/response text, and pushes everything to TestRail in afterRun.
+				</p>
+				<div class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+					<h4 class="font-bold text-sm">What the upload action does:</h4>
+					<ul class="text-sm text-slate-500 space-y-2 leading-relaxed">
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Creates
+							or updates test cases in TestRail for each supported step</li>
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Stores
+							CaseIDs as test case custom properties</li>
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Injects
+							teardown script for headless CI/CD support</li>
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Injects
+							project-level afterStep event handler</li>
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Deletes
+							orphaned cases no longer in ReadyAPI</li>
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Reorders
+							cases to match ReadyAPI step order</li>
+						<li class="flex items-start gap-2"><span
+								class="material-symbols-outlined text-forest-500 text-sm mt-0.5 filled">check_circle</span>Auto-saves
+							the project after completion</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- Headless Mode -->
+			<section id="headless-mode" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">Headless Mode</h2>
+				<p class="text-slate-500 leading-relaxed">In headless mode, the testrunner loads the
+					project XML which contains the event handler and teardown script. The event
+					handler fires after each step, storing the pass/fail status and capturing
+					request/response text into test case custom properties. After all steps
+					complete, the teardown script calls HeadlessPusher which reads those properties
+					and pushes results to TestRail.</p>
+				<div class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+					<h4 class="font-bold text-sm">How it works internally:</h4>
+					<ol
+						class="text-sm text-slate-500 space-y-2 leading-relaxed list-decimal list-inside">
+						<li>Testrunner loads project XML (event handler and teardown script are
+							part of it)</li>
+						<li>Each step executes. After each step, the event handler stores
+							_lifesync_status_StepName and captures a text file path as
+							_lifesync_text_StepName</li>
+						<li>All steps complete. Teardown script fires</li>
+						<li>Teardown checks LIFESYNC_AUTO env var. If "enabled", calls
+							HeadlessPusher.push()</li>
+						<li>HeadlessPusher reads statuses from test case properties</li>
+						<li>Reads stored CaseIDs from _lifesync_caseid_StepName properties</li>
+						<li>Creates or finds a TestRail run using the CaseIDs</li>
+						<li>Pushes pass/fail for each step, attaches text files, deletes temp
+							files</li>
+						<li>Cleans up status and text properties from the test case</li>
+					</ol>
+				</div>
+			</section>
+
+			<!-- Step Types -->
+			<section id="step-types" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">Supported Step Types</h2>
+				<div class="space-y-4">
+					<div class="p-5 bg-white rounded-xl border border-slate-200">
+						<h4 class="font-bold text-sm mb-2">REST Request (RestTestRequestStep)
+						</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Captures HTTP method,
+							endpoint, resource path, full URL, request headers, request
+							body, response headers, response body. Passwords in request
+							bodies are masked. Assertion details extracted: HTTP status
+							codes, SLA values, JSONPath existence/match, XPath match, Smart
+							Assertions with full rule details.</p>
+					</div>
+					<div class="p-5 bg-white rounded-xl border border-slate-200">
+						<h4 class="font-bold text-sm mb-2">JDBC Request (ProJdbcRequestTestStep)
+						</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Captures SQL query,
+							connection string (passwords masked via SecurityHelper), result
+							set data. Large result sets truncated at 50,000 characters. JDBC
+							steps return UNKNOWN status on success — LifeSync treats UNKNOWN
+							as PASSED.</p>
+					</div>
+					<div class="p-5 bg-white rounded-xl border border-slate-200">
+						<h4 class="font-bold text-sm mb-2">Groovy Script
+							(DebuggableWsdlGroovyScriptTestStep)</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Captures full script
+							source code and script log output (messages from the result).
+							Assertions on Groovy steps are also extracted.</p>
+					</div>
+					<div class="p-5 bg-white rounded-xl border border-slate-200">
+						<h4 class="font-bold text-sm mb-2">Property Transfer
+							(PropertyTransfersTestStep)</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Captures transfer
+							name, source step + property, target step + property for each
+							transfer in the step.</p>
+					</div>
+					<div class="p-5 bg-white rounded-xl border border-slate-200">
+						<h4 class="font-bold text-sm mb-2">Data Generator
+							(WsdlDataGeneratorTestStep)</h4>
+						<p class="text-xs text-slate-500 leading-relaxed">Captures generated
+							property names and their values. Supports Script, Number, and
+							other generator types.</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Security -->
+			<section id="security" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">Security</h2>
+				<div class="space-y-3">
+					<div
+						class="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200">
+						<span
+							class="material-symbols-outlined text-forest-600 text-lg mt-0.5">lock</span>
+						<div>
+							<h4 class="font-bold text-sm mb-1">HTTPS Enforcement</h4>
+							<p class="text-xs text-slate-500">All API calls are forced to
+								HTTPS. If a user configures http://, the plugin
+								automatically upgrades to https://.</p>
+						</div>
+					</div>
+					<div
+						class="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200">
+						<span
+							class="material-symbols-outlined text-forest-600 text-lg mt-0.5">visibility_off</span>
+						<div>
+							<h4 class="font-bold text-sm mb-1">Credential Masking</h4>
+							<p class="text-xs text-slate-500">SecurityHelper masks
+								passwords, client_secret, and API keys in request bodies
+								and JDBC connection strings before they're uploaded to
+								TestRail as text attachments.</p>
+						</div>
+					</div>
+					<div
+						class="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200">
+						<span
+							class="material-symbols-outlined text-forest-600 text-lg mt-0.5">key</span>
+						<div>
+							<h4 class="font-bold text-sm mb-1">Environment Variable
+								Resolution</h4>
+							<p class="text-xs text-slate-500">Credentials can be injected
+								from CI/CD secret stores via environment variables,
+								keeping them out of source control. Env vars take
+								priority over project properties.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Troubleshooting -->
+			<section id="troubleshooting" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">Troubleshooting</h2>
+				<div class="space-y-3">
+					<details
+						class="group bg-white rounded-xl border border-slate-200 overflow-hidden">
+						<summary class="flex justify-between items-center p-5 cursor-pointer">
+							<span class="font-bold text-sm">No results pushed in headless
+								mode</span>
+							<span
+								class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+						</summary>
+						<div class="px-5 pb-5 text-sm text-slate-500 leading-relaxed">Check that
+							LIFESYNC_AUTO=enabled is set as an environment variable. Verify
+							the QA upload was run first and the project was saved (CaseIDs
+							and scripts must be in the XML). Check the testrunner output for
+							"LifeSync Headless:" log lines.</div>
+					</details>
+					<details
+						class="group bg-white rounded-xl border border-slate-200 overflow-hidden">
+						<summary class="flex justify-between items-center p-5 cursor-pointer">
+							<span class="font-bold text-sm">ClassNotFoundException in
+								teardown script</span>
+							<span
+								class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+						</summary>
+						<div class="px-5 pb-5 text-sm text-slate-500 leading-relaxed">The plugin
+							JAR is not in the bin/ext folder, or it's an old version.
+							Rebuild with <code
+								class="bg-slate-100 px-1 rounded font-mono text-xs">mvn
+								clean package</code> and copy the JAR to bin/ext. The
+							testrunner loads fresh each time, so no restart needed.</div>
+					</details>
+					<details
+						class="group bg-white rounded-xl border border-slate-200 overflow-hidden">
+						<summary class="flex justify-between items-center p-5 cursor-pointer">
+							<span class="font-bold text-sm">Some steps show as "Untested" in
+								TestRail</span>
+							<span
+								class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+						</summary>
+						<div class="px-5 pb-5 text-sm text-slate-500 leading-relaxed">Ensure the
+							project-level afterStep event handler is present in the XML.
+							This is injected automatically during the GUI upload. If
+							missing, re-upload from the GUI and save the project. The event
+							handler captures all step results — without it, only the last 5
+							results from the testrunner buffer are available.</div>
+					</details>
+					<details
+						class="group bg-white rounded-xl border border-slate-200 overflow-hidden">
+						<summary class="flex justify-between items-center p-5 cursor-pointer">
+							<span class="font-bold text-sm">Screenshots not appearing in
+								TestRail</span>
+							<span
+								class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+						</summary>
+						<div class="px-5 pb-5 text-sm text-slate-500 leading-relaxed">
+							Screenshots are only captured in GUI mode when a display is
+							available. Headless mode captures request/response text files
+							instead. This is by design — headless environments have no
+							display to screenshot.</div>
+					</details>
+					<details
+						class="group bg-white rounded-xl border border-slate-200 overflow-hidden">
+						<summary class="flex justify-between items-center p-5 cursor-pointer">
+							<span class="font-bold text-sm">Duplicate test runs in
+								TestRail</span>
+							<span
+								class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+						</summary>
+						<div class="px-5 pb-5 text-sm text-slate-500 leading-relaxed">Each test
+							case appends its name to the LIFESYNC_RUN_NAME. If you change
+							the run name between runs, a new run is created. Use a
+							consistent name to update the same run. LifeSync finds existing
+							runs by name before creating new ones.</div>
+					</details>
+				</div>
+			</section>
+
+			<!-- FAQ -->
+			<section id="faq" class="space-y-6">
+				<h2 class="text-3xl font-bold tracking-tight">FAQ</h2>
+				<div class="grid md:grid-cols-2 gap-6">
+					<div>
+						<h4 class="font-bold text-sm text-forest-600 mb-2">What ReadyAPI version
+							is supported?</h4>
+						<p class="text-sm text-slate-500">Built and tested on ReadyAPI 3.65.0.
+							Should work on 3.x versions, but step class names are
+							version-specific. If steps aren't captured, check
+							StepTypeHelper.</p>
+					</div>
+					<div>
+						<h4 class="font-bold text-sm text-forest-600 mb-2">Does it work with
+							open-source SoapUI?</h4>
+						<p class="text-sm text-slate-500">Partially. The core upload and run
+							listener work, but JDBC, DataGen, and some Pro-specific step
+							types are only available in ReadyAPI.</p>
+					</div>
+					<div>
+						<h4 class="font-bold text-sm text-forest-600 mb-2">Does it support SOAP
+							steps?</h4>
+						<p class="text-sm text-slate-500">Not yet. Currently supports REST,
+							JDBC, Groovy Script, Data Generator, and Property Transfer
+							steps.</p>
+					</div>
+					<div>
+						<h4 class="font-bold text-sm text-forest-600 mb-2">Can multiple test
+							cases share a run?</h4>
+						<p class="text-sm text-slate-500">Each test case gets its own run, named
+							as "RunName - TestCaseName". This keeps results clean and avoids
+							conflicts between test cases with steps of the same name.</p>
+					</div>
+					<div>
+						<h4 class="font-bold text-sm text-forest-600 mb-2">Do I need to set all
+							env vars for CI/CD?</h4>
+						<p class="text-sm text-slate-500">No. Only LIFESYNC_AUTO=enabled is
+							required. Everything else is read from the project XML. Set env
+							vars only for values you want to override (like API keys from
+							secret stores).</p>
+					</div>
+					<div>
+						<h4 class="font-bold text-sm text-forest-600 mb-2">Are temp files
+							cleaned up?</h4>
+						<p class="text-sm text-slate-500">Yes. Text capture files are deleted
+							from disk immediately after uploading to TestRail. Screenshots
+							in GUI mode are also deleted after upload.</p>
+					</div>
+				</div>
+			</section>
+
+		</main>
+	</div>
+
+	<!-- Footer -->
+	<footer class="py-10 px-6 bg-slate-50 border-t border-slate-100">
+		<div
+			class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+			<p class="text-sm text-slate-400">LifeSync v1.0.0 — Built for QA teams that ship fast. Made by
+				Jamie Doyle.</p>
+			<div class="flex gap-6">
+				<a href="index.html"
+					class="text-sm text-slate-400 hover:text-slate-700 transition-colors">Home</a>
+				<a href="setup.html"
+					class="text-sm text-slate-400 hover:text-slate-700 transition-colors">Setup</a>
+				<a href="#"
+					class="text-sm text-slate-400 hover:text-slate-700 transition-colors">GitHub</a>
+			</div>
+		</div>
+	</footer>
+
+</body>
+
+</html>
